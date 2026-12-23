@@ -92,6 +92,7 @@ class TestPackage:
             "Driver",
             "OpenDSError",
             "OpenDSFile",
+            "STREAM_PAGE_ALIGNED_INPUTS",
             "deregister_buffer",
             "deregister_stream",
             "register_buffer",
@@ -166,6 +167,14 @@ class TestStreamRegistration:
         opends.register_stream.assert_called_once_with(0xABC, opends.STREAM_FIXED)
         backend.deregister_stream(0xABC)
         opends.deregister_stream.assert_called_once_with(0xABC)
+
+    def test_an_aligned_stream_promises_page_aligned_inputs(
+        self, backend: oa.Backend, opends: Mock
+    ) -> None:
+        opends.STREAM_PAGE_ALIGNED_INPUTS = 0x8
+        assert backend.supports_aligned_streams()
+        backend.register_aligned_stream(0xABC)
+        opends.register_stream.assert_called_once_with(0xABC, 0xF)
 
     def test_register_stream_propagates_error(
         self, backend: oa.Backend, opends: Mock

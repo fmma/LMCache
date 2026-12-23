@@ -137,6 +137,18 @@ class Backend(GDSBackend):
         opends = _opends()
         opends.register_stream(raw_stream, opends.STREAM_FIXED)
 
+    def supports_aligned_streams(self) -> bool:
+        """OpenDS takes cuFile's stream flags, the page-aligned one among them."""
+        return True
+
+    def register_aligned_stream(self, raw_stream: int) -> None:
+        """Register with the FIXED flags and page-aligned inputs."""
+        self._ensure_driver_open()
+        opends = _opends()
+        opends.register_stream(
+            raw_stream, opends.STREAM_FIXED | opends.STREAM_PAGE_ALIGNED_INPUTS
+        )
+
     def deregister_stream(self, raw_stream: int) -> None:
         _opends().deregister_stream(raw_stream)
 

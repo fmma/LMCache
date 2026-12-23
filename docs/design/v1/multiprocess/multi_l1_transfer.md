@@ -246,5 +246,6 @@ on the `DMAContext` interface, in `NvmeDmaContext`.
   and slots are released. A transfer that arrives during or after it
   raises.
 - **Config.** `--gds-l1-io-concurrency` / `io_concurrency` (0 to 4, default
-  0). It needs a backend with aligned streams (cuFile, flag 0x8 on top of
-  0x7) and direct IO; otherwise the slab logs a warning and stays at 0.
+  0). It needs a backend with aligned streams (cuFile and OpenDS, flag 0x8
+  on top of 0x7) and direct IO; otherwise the slab logs a warning and stays
+  at 0.

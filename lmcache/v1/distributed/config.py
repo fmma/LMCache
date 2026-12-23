@@ -464,7 +464,7 @@ class GdsL1Config:
 
     io_concurrency: int = 0
     """Aligned transfers a cache context overlaps, 0 to 4; 0 keeps them in
-    order. Needs cuFile and use_direct_io."""
+    order. Needs cuFile or OpenDS and use_direct_io."""
 
     def __post_init__(self) -> None:
         """Raise ValueError unless io_concurrency is an integer from 0 to 4."""
@@ -1217,7 +1217,8 @@ def add_storage_manager_args(
         default=0,
         choices=range(5),
         help="Aligned GDS transfers a GPU cache context overlaps, each on its "
-        "own stream (cuFile with direct IO). 0 keeps them in order. Default 0.",
+        "own stream (cuFile or OpenDS with direct IO). 0 keeps them in order. "
+        "Default 0.",
     )
     # L1 Manager Config (TTL settings)
     ttl_group = parser.add_argument_group(
